@@ -218,17 +218,6 @@ define Package/luci-app-open-box/prerm
 exit 0
 endef
 
-# 6. 安装后钩子：在线安装时立即执行初始化脚本（固件预编译时留待首次开机自动执行）
-define Package/luci-app-open-box/postinst
-#!/bin/sh
-if [ -z "$${IPKG_INSTROOT}" ]; then
-	if [ -x /etc/uci-defaults/99-luci-app-open-box ]; then
-		/etc/uci-defaults/99-luci-app-open-box && rm -f /etc/uci-defaults/99-luci-app-open-box
-	fi
-fi
-exit 0
-endef
-
 # 7. 卸载后钩子：仅在彻底卸载时清理 nftables 表、防火墙规则与在线升级残留，保留 /opt/open-box/data
 define Package/luci-app-open-box/postrm
 #!/bin/sh
